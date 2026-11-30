@@ -3524,21 +3524,21 @@ const ALL_CINEMA_LIST = (() => {
       renderPiggyAndDreams();
     }
 
-  function renderGallery() {
+function renderGallery() {
       const grid = document.getElementById('galleryGrid');
       grid.innerHTML = appState.gallery.map((item, idx) => `
-        <div class="theme-card rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group border border-slate-200/60 bg-white" style="transform: rotate(${idx % 2 === 0 ? '-0.8deg' : '0.8deg'});">
-          <!-- حاوية الصورة تتكيف ديناميكياً مع أبعاد الصورة الأصلية بدون خلفية فارغة مزعجة -->
-          <div class="w-full bg-slate-950 cursor-pointer flex items-center justify-center overflow-hidden" onclick="openPhotoPreview('${item.img}', '${item.title.replace(/'/g, '')}')" title="اضغطي لمعاينة الصورة بحجمها الكامل">
-            <img src="${item.img}" alt="${item.title}" class="w-full h-auto max-h-[420px] object-contain transition-transform duration-500 group-hover:scale-102">
+        <div class="theme-card rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all flex flex-col group border border-slate-200/60 bg-white" style="transform: rotate(${idx % 2 === 0 ? '-0.6deg' : '0.6deg'}); width: fit-content; margin: 0 auto;">
+          <!-- حاوية الصورة تتكيف تماماً مع حجم الصورة الأصلي بدون أي فراغات أو اقتطاع -->
+          <div class="cursor-pointer overflow-hidden bg-slate-950 flex items-center justify-center" onclick="openPhotoPreview('${item.img}', '${item.title.replace(/'/g, '')}')" title="اضغطي لمعاينة الصورة بحجمها الكامل">
+            <img src="${item.img}" alt="${item.title}" class="block max-w-full h-auto object-contain transition-transform duration-500 group-hover:scale-102">
           </div>
-          <div class="p-4 space-y-1.5 bg-white">
-            <div class="flex items-center justify-between">
-              <h4 class="font-black text-base text-slate-900">${item.title}</h4>
-              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full theme-subtle text-slate-600">${item.date}</span>
+          <div class="p-3.5 space-y-1 bg-white">
+            <div class="flex items-center justify-between gap-4">
+              <h4 class="font-black text-sm text-slate-900">${item.title}</h4>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full theme-subtle text-slate-600">${item.date}</span>
             </div>
-            <p class="text-xs text-slate-600 leading-relaxed">${item.note}</p>
-            <div class="pt-2 border-t flex justify-end" style="border-color: var(--border-color);">
+            ${item.note ? `<p class="text-xs text-slate-600 leading-relaxed">${item.note}</p>` : ''}
+            <div class="pt-1.5 border-t flex justify-end" style="border-color: var(--border-color);">
               <button onclick="deletePhotoItem(${item.id})" class="admin-only text-red-600 text-xs font-bold hover:underline">🗑️ حذف الذكرى</button>
             </div>
           </div>
