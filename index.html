@@ -3524,12 +3524,13 @@ const ALL_CINEMA_LIST = (() => {
       renderPiggyAndDreams();
     }
 
-    function renderGallery() {
+   function renderGallery() {
       const grid = document.getElementById('galleryGrid');
       grid.innerHTML = appState.gallery.map((item, idx) => `
         <div class="polaroid rounded-2xl space-y-3" style="transform: rotate(${idx % 2 === 0 ? '-1.5deg' : '1.5deg'});">
-          <div class="w-full h-56 rounded-xl overflow-hidden bg-slate-100">
-            <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover">
+          <!-- إطار الصورة مع ضبطه لعرض الصورة كاملة بدون قص وعند النقر تفتح بالمعاينة -->
+          <div class="w-full h-64 rounded-xl overflow-hidden bg-slate-100 cursor-pointer flex items-center justify-center shadow-inner" onclick="openPhotoPreview('${item.img}', '${item.title.replace(/'/g, '')}')" title="اضغطي لمعاينة الصورة بحجمها الكامل">
+            <img src="${item.img}" alt="${item.title}" class="w-full h-full object-contain">
           </div>
           <div class="space-y-1">
             <div class="flex items-center justify-between">
@@ -3543,20 +3544,18 @@ const ALL_CINEMA_LIST = (() => {
       `).join('');
     }
 
-    function openAddPhotoModal() {
+    // دالة فتح نافذة المعاينة الكبيرة للصورة
+    function openPhotoPreview(imgUrl, title) {
       openModal(`
-        <h3 class="text-lg font-black">📸 إضافة صورة ذكرى جديدة (مزامنة سحابية)</h3>
-        <div class="space-y-3">
-          <input id="photoTitleInp" type="text" placeholder="عنوان الذكرى..." class="w-full px-3 py-2.5 rounded-xl theme-subtle border text-xs font-bold">
-          <textarea id="photoNoteInp" rows="2" placeholder="قصة هذه اللحظة..." class="w-full px-3 py-2.5 rounded-xl theme-subtle border text-xs font-bold"></textarea>
-          <div>
-            <label class="text-xs font-extrabold block mb-1">اختر صورة من جهازك (تُضغط وتُرفع للسحابة):</label>
-            <input id="photoFileInp" type="file" accept="image/*" class="w-full text-xs">
+        <div class="space-y-3 text-center">
+          <div class="flex items-center justify-between border-b pb-2" style="border-color: var(--border-color);">
+            <h3 class="text-base font-black text-primary-theme">${title}</h3>
+            <button onclick="closeModal()" class="text-xs font-bold opacity-75 hover:opacity-100 px-2 py-1 rounded-lg theme-subtle">إغلاق ✕</button>
           </div>
-          <div class="flex gap-2">
-            <button onclick="saveNewPhotoMemory()" class="flex-1 py-2.5 rounded-xl text-white font-black text-xs" style="background: var(--gradient-hero);">حفظ ومشاركة للجميع</button>
-            <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl theme-subtle font-bold text-xs">إلغاء</button>
+          <div class="max-h-[72vh] overflow-auto flex items-center justify-center rounded-2xl bg-slate-900 p-2 shadow-inner">
+            <img src="${imgUrl}" alt="${title}" class="max-w-full max-h-[68vh] object-contain rounded-xl shadow-lg">
           </div>
+          <p class="text-[11px] opacity-75">معاينة الصورة بدقتها وأبعادها الأصلية ✨</p>
         </div>
       `);
     }
