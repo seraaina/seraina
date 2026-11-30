@@ -3524,21 +3524,23 @@ const ALL_CINEMA_LIST = (() => {
       renderPiggyAndDreams();
     }
 
-   function renderGallery() {
+  function renderGallery() {
       const grid = document.getElementById('galleryGrid');
       grid.innerHTML = appState.gallery.map((item, idx) => `
-        <div class="polaroid rounded-2xl space-y-3" style="transform: rotate(${idx % 2 === 0 ? '-1.5deg' : '1.5deg'});">
-          <!-- إطار الصورة مع ضبطه لعرض الصورة كاملة بدون قص وعند النقر تفتح بالمعاينة -->
-          <div class="w-full h-64 rounded-xl overflow-hidden bg-slate-100 cursor-pointer flex items-center justify-center shadow-inner" onclick="openPhotoPreview('${item.img}', '${item.title.replace(/'/g, '')}')" title="اضغطي لمعاينة الصورة بحجمها الكامل">
-            <img src="${item.img}" alt="${item.title}" class="w-full h-full object-contain">
+        <div class="theme-card rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group border border-slate-200/60 bg-white" style="transform: rotate(${idx % 2 === 0 ? '-0.8deg' : '0.8deg'});">
+          <!-- حاوية الصورة تتكيف ديناميكياً مع أبعاد الصورة الأصلية بدون خلفية فارغة مزعجة -->
+          <div class="w-full bg-slate-950 cursor-pointer flex items-center justify-center overflow-hidden" onclick="openPhotoPreview('${item.img}', '${item.title.replace(/'/g, '')}')" title="اضغطي لمعاينة الصورة بحجمها الكامل">
+            <img src="${item.img}" alt="${item.title}" class="w-full h-auto max-h-[420px] object-contain transition-transform duration-500 group-hover:scale-102">
           </div>
-          <div class="space-y-1">
+          <div class="p-4 space-y-1.5 bg-white">
             <div class="flex items-center justify-between">
               <h4 class="font-black text-base text-slate-900">${item.title}</h4>
-              <span class="text-[11px] font-bold text-slate-500">${item.date}</span>
+              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full theme-subtle text-slate-600">${item.date}</span>
             </div>
-            <p class="text-xs text-slate-700 leading-relaxed">${item.note}</p>
-            <button onclick="deletePhotoItem(${item.id})" class="admin-only text-red-600 text-xs font-bold pt-1">🗑️ حذف الصورة</button>
+            <p class="text-xs text-slate-600 leading-relaxed">${item.note}</p>
+            <div class="pt-2 border-t flex justify-end" style="border-color: var(--border-color);">
+              <button onclick="deletePhotoItem(${item.id})" class="admin-only text-red-600 text-xs font-bold hover:underline">🗑️ حذف الذكرى</button>
+            </div>
           </div>
         </div>
       `).join('');
@@ -3552,10 +3554,10 @@ const ALL_CINEMA_LIST = (() => {
             <h3 class="text-base font-black text-primary-theme">${title}</h3>
             <button onclick="closeModal()" class="text-xs font-bold opacity-75 hover:opacity-100 px-2 py-1 rounded-lg theme-subtle">إغلاق ✕</button>
           </div>
-          <div class="max-h-[72vh] overflow-auto flex items-center justify-center rounded-2xl bg-slate-900 p-2 shadow-inner">
+          <div class="max-h-[72vh] overflow-auto flex items-center justify-center rounded-2xl bg-slate-950 p-2 shadow-inner">
             <img src="${imgUrl}" alt="${title}" class="max-w-full max-h-[68vh] object-contain rounded-xl shadow-lg">
           </div>
-          <p class="text-[11px] opacity-75">معاينة الصورة بدقتها وأبعادها الأصلية ✨</p>
+          <p class="text-[11px] opacity-75">معاينة الذكرى بدقتها وأبعادها الأصلية ✨</p>
         </div>
       `);
     }
