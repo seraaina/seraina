@@ -262,13 +262,13 @@
               <span>🇬🇧</span> تعلم الإنجليزية
             </button>
             <button data-tab="cinema" onclick="switchTab('cinema')" class="nav-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 theme-subtle hover:opacity-90">
-              <span>🎬</span> 200 فيلم ومسلسل
+              <span>🎬</span>  فيلم ومسلسل
             </button>
             <button data-tab="novels" onclick="switchTab('novels')" class="nav-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 theme-subtle hover:opacity-90">
-              <span>📖</span> 400 رواية واقتباساتها
+              <span>📖</span>  رواية واقتباساتها
             </button>
             <button data-tab="brain" onclick="switchTab('brain')" class="nav-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 theme-subtle hover:opacity-90">
-              <span>🧠</span> موسوعة 2000 معلومة
+              <span>🧠</span> موسوعة معلومات
             </button>
             <button data-tab="fitness" onclick="switchTab('fitness')" class="nav-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 theme-subtle hover:opacity-90">
               <span>💪</span> الرياضة المنزلية
@@ -283,7 +283,7 @@
               <span>📸</span> ألبوم ذكرياتنا
             </button>
             <button data-tab="wheel" onclick="switchTab('wheel')" class="nav-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 theme-subtle hover:opacity-90">
-              <span>🎡</span> عجلة الأنشطة (230+)
+              <span>🎡</span> عجلة الأنشطة
             </button>
           </div>
         </div>
@@ -671,9 +671,9 @@
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <select id="cinemaTypeFilter" onchange="renderCinemaGrid(true)" class="px-3 py-2.5 rounded-xl theme-subtle border text-xs font-extrabold" style="border-color: var(--border-color);">
-              <option value="all">الكل (200 عمل) 🎞️</option>
+              <option value="all">الكل  🎞️</option>
               <option value="فيلم">الأفلام فقط (150 فيلم) 🎥</option>
-              <option value="مسلسل">المسلسلات فقط (50 مسلسل) 📺</option>
+              <option value=" مسلسل">  المسلسلات فقط (50 مسلسل) 📺</option>
             </select>
             <select id="cinemaGenreFilter" onchange="renderCinemaGrid(true)" class="px-3 py-2.5 rounded-xl theme-subtle border text-xs font-extrabold" style="border-color: var(--border-color);">
               <option value="all">جميع التصنيفات</option>
@@ -702,12 +702,12 @@
       <div class="theme-card rounded-3xl p-6 shadow-sm space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h2 class="text-2xl font-black flex items-center gap-2"><span>📖</span> مكتبة Seraina الأدبية (400 رواية بأغلفتها الحقيقية)</h2>
-            <p class="text-xs sm:text-sm opacity-75">400 رواية عربية وعالمية بأغلفة الكتب الأصلية مع نبذة أدبية مشوقة تحت اسم المؤلف و10 اقتباسات خالدة لكل رواية</p>
+            <h2 class="text-2xl font-black flex items-center gap-2"><span>📖</span> مكتبة Seraina الأدبية ( روايات بأغلفتها الحقيقية)</h2>
+            <p class="text-xs sm:text-sm opacity-75"> رواية عربية وعالمية بأغلفة الكتب الأصلية مع نبذة أدبية مشوقة تحت اسم المؤلف و10 اقتباسات خالدة لكل رواية</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <select id="novelGenreFilter" onchange="renderNovelsGrid(true)" class="px-3 py-2.5 rounded-xl theme-subtle border text-xs font-extrabold" style="border-color: var(--border-color);">
-              <option value="all">جميع التصنيفات الأدبية (400)</option>
+              <option value="all">جميع التصنيفات الأدبية </option>
               <option value="أدب عالمي">أدب عالمي كلاسيكي 🌍</option>
               <option value="أدب عربي">أدب عربي أصيل 🖋️</option>
               <option value="خيال وفانتازيا">خيال وفانتازيا ✨</option>
@@ -752,7 +752,7 @@
 
         <div class="flex flex-col sm:flex-row gap-3">
           <select id="brainCategoryFilter" onchange="renderBrainFacts(true)" class="px-4 py-3 rounded-2xl theme-subtle border text-xs sm:text-sm font-extrabold" style="border-color: var(--border-color);">
-            <option value="all">جميع الأقسام المعرفية (2000 معلومة) ✨</option>
+            <option value="all">جميع الأقسام المعرفية (معلومة) ✨</option>
             <option value="كيف تعمل الأشياء">كيف تعمل الأشياء والاختراعات ⚙️</option>
             <option value="الفضاء والكون">الفضاء والكواكب والنجوم 🌌</option>
             <option value="جسم الإنسان والطب">أسرار جسم الإنسان والدماغ 🧬</option>
@@ -2073,6 +2073,7 @@
       { title: 'The Secret Life of Walter Mitty', wiki: 'The Secret Life of Walter Mitty (2013 film)', genre: 'دراما وإلهام', year: 2013, rating: '7.3', desc: 'موظف حالم يخرج أخيراً من روتينه اليومي لينطلق في مغامرة حقيقية حول العالم تغير حياته للأبد.' },
       { title: 'Arrival', wiki: 'Arrival (film)', genre: 'خيال علمي', year: 2016, rating: '7.9', desc: 'عالمة لغويات تقود فريقاً لفك شفرة لغة كائنات فضائية، فتكتشف سراً يغير مفهومها للزمن والذاكرة.' },
       { title: 'Up', wiki: 'Up (2009 film)', genre: 'أنيميشن', year: 2009, rating: '8.3', desc: 'رجل مسن يربط آلاف البالونات بمنزله ليحقق حلم زوجته الراحلة في السفر إلى شلالات الفردوس.' }
+      { title: 'The Pursuit of Happyness', wiki: 'The Pursuit of Happyness', genre: 'دراما وإلهام', year: 2006, rating: '8.0', desc: 'قصة حقيقية مؤثرة عن أب يصارع الفقر والمصاعب ليؤمن حياة كريمة لابنه الصغير، في رحلة إنسانية تجسد الأمل والصبر.' },
     ];
 
     const REAL_SERIES_CATALOG = [
@@ -2354,6 +2355,7 @@ const ALL_CINEMA_LIST = (() => {
       { title: 'في قلبي أنثى عبرية', enTitle: 'Fi Qalbi Untha Ibriya', isbn: '', author: 'خولة حمدي', genre: 'رومانسي وإنساني', summary: 'قصة مستوحاة من أحداث حقيقية تدور بين تونس ولبنان حول التسامح الإنساني والبحث عن الحقيقة.' },
       { title: 'البؤساء', enTitle: 'Les Misérables', isbn: '9780451419439', author: 'فيكتور هوجو', genre: 'أدب عالمي', summary: 'رائعة الأدب الفرنسي الإنساني التي تتتبع رحلة جان فالجان من البؤس والظلم إلى التضحية والرحمة.' },
       { title: 'ليالي بيضاء', enTitle: 'White Nights (short story)', isbn: '9780141395791', author: 'فيودور دوستويفسكي', genre: 'رومانسي وإنساني', summary: 'قصة رومانسية رقيقة تدور خلال أربع ليالٍ صيفية مضيئة في بطرسبرغ بين شاب حالم وفتاة تنتظر حبيبها.' }
+      { title: 'عداء الطائرة الورقية', enTitle: 'The Kite Runner', isbn: '9781594480006', author: 'خالد حسيني', genre: 'أدب عالمي', summary: 'رواية إنسانية عميقة ومؤثرة تستكشف معاني الصداقة الحقيقية، والخطأ والنداء الخفي للضمير، ورحلة طويلة نحو الغفران.' }
     ];
 
   const ALL_NOVELS_LIST = (() => {
